@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aniket — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0d1a;
+      --surface: #13132b;
+      --card: #1a1a35;
+      --border: #2a2a50;
+      --text: #eeeef5;
+      --muted: #8888aa;
+      --accent1: #7c6fff;
+      --accent2: #ff6b9d;
+      --accent3: #00d9c0;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 5%;
+      background: rgba(13,13,26,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 0.875rem; transition: color 0.2s; }
+    nav ul a:hover { color: var(--text); }
+
+    section { padding: 7rem 5%; max-width: 880px; margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 6rem;
+      position: relative;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 20%; left: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(124,111,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 10%; right: -5%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,107,157,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent3); margin-bottom: 1.2rem; font-weight: 500;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5rem);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fff 0%, var(--accent1) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+    .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; font-weight: 300; }
+    .btn {
+      display: inline-block; padding: 0.8rem 2rem;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff; border-radius: 6px; text-decoration: none;
+      font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(124,111,255,0.35);
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0 5%; }
+
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent3); font-weight: 500; margin-bottom: 0.6rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      margin-bottom: 2.5rem; line-height: 1.2; color: var(--text);
+    }
+
+    /* ABOUT */
+    .about-text { font-size: 1.05rem; color: #aaaac0; font-weight: 300; max-width: 600px; line-height: 1.9; }
+    .about-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.6rem; }
+    .about-tag {
+      padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.82rem; font-weight: 500;
+      border: 1px solid var(--border); color: var(--text);
+      background: var(--card);
+    }
+    .about-tag:nth-child(1) { border-color: var(--accent1); color: var(--accent1); }
+    .about-tag:nth-child(2) { border-color: var(--accent2); color: var(--accent2); }
+    .about-tag:nth-child(3) { border-color: var(--accent3); color: var(--accent3); }
+    .about-tag:nth-child(4) { border-color: #ffb347; color: #ffb347; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.4rem 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent1); box-shadow: 0 0 20px rgba(124,111,255,0.15); }
+    .skill-card .skill-name { font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem; color: var(--text); }
+    .skill-card .skill-level { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 1rem; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 2px; }
+    .fill-html { background: linear-gradient(90deg, var(--accent1), var(--accent3)); width: 90%; }
+    .fill-python { background: linear-gradient(90deg, var(--accent3), #4fc3f7); width: 55%; }
+    .fill-js { background: linear-gradient(90deg, var(--accent2), #ffb347); width: 25%; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; gap: 1.2rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.8rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-card:hover { box-shadow: 0 8px 32px rgba(124,111,255,0.12); border-color: #3a3a60; }
+    .project-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text); }
+    .project-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .project-status {
+      display: inline-block; margin-bottom: 0.8rem;
+      padding: 0.2rem 0.7rem;
+      background: rgba(255,179,71,0.12); border: 1px solid rgba(255,179,71,0.4);
+      border-radius: 99px; font-size: 0.7rem; color: #ffb347; letter-spacing: 0.04em;
+    }
+    .tag {
+      display: inline-block; margin-top: 1rem; margin-right: 0.4rem;
+      padding: 0.2rem 0.65rem; border-radius: 99px;
+      font-size: 0.72rem; letter-spacing: 0.04em;
+      background: rgba(124,111,255,0.1); border: 1px solid rgba(124,111,255,0.3);
+      color: var(--accent1);
+    }
+    .tag.green { background: rgba(0,217,192,0.1); border-color: rgba(0,217,192,0.3); color: var(--accent3); }
+    .tag.pink  { background: rgba(255,107,157,0.1); border-color: rgba(255,107,157,0.3); color: var(--accent2); }
+
+    /* CONTACT */
+    .contact-text { font-size: 1rem; color: var(--muted); font-weight: 300; margin-bottom: 2rem; max-width: 480px; }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-block; padding: 0.7rem 1.5rem;
+      border: 1px solid var(--border); border-radius: 6px;
+      text-decoration: none; font-size: 0.875rem; color: var(--text);
+      background: var(--card);
+      transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent1); color: var(--accent1); box-shadow: 0 0 16px rgba(124,111,255,0.2); }
+    .discord-tag { margin-top: 1rem; font-size: 0.82rem; color: var(--muted); }
+    .discord-tag code { background: var(--card); border: 1px solid var(--border); padding: 0.15rem 0.5rem; border-radius: 4px; color: var(--accent1); font-size: 0.82rem; }
+
+    footer { text-align: center; padding: 2.5rem 5%; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 1.2rem; }
+      section { padding: 5rem 6%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#hero" class="logo">Aniket</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <p class="eyebrow">Hello, Welcome to my Zone. I'm</p>
+    <h1>Aniket</h1>
+    <p class="hero-sub">A student, coder, and game developer — building things, learning constantly, and enjoying life along the way.</p>
+    <a href="#projects" class="btn">See my work</a>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="about">
+    <p class="section-label">About Me</p>
+    <h2>A bit about me</h2>
+    <p class="about-text">
+      I'm Aniket, based in India — a student who codes for fun and curiosity.
+      I'm passionate about building things from scratch, whether it's a small HTML experiment or a full-blown AI project.
+      Outside of tech, you'll find me exploring Minecraft worlds or deep into an anime series.
+    </p>
+    <div class="about-tags">
+      <span class="about-tag">🇮🇳 India</span>
+      <span class="about-tag">🎮 Minecraft</span>
+      <span class="about-tag">🎌 Anime</span>
+      <span class="about-tag">🤖 AI Enthusiast</span>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="skills">
+    <p class="section-label">What I Know</p>
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">HTML</div>
+        <div class="skill-level">Very Fluent</div>
+        <div class="skill-bar"><div class="skill-fill fill-html"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Python</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="skill-bar"><div class="skill-fill fill-python"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-level">Beginner</div>
+        <div class="skill-bar"><div class="skill-fill fill-js"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="projects">
+    <p class="section-label">What I've Built</p>
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Narrow AI <span style="font-size:0.8rem;color:var(--accent3);font-weight:400;">(with learning capability)</span></h3>
+        <div class="project-status">🔧 In Progress</div>
+        <p>An AI project designed to learn from interactions — going beyond simple rule-matching toward something that actually adapts.</p>
+        <span class="tag green">Python</span>
+        <span class="tag green">AI/ML</span>
+      </div>
+
+      <div class="project-card">
+        <h3>Rule-Based AI</h3>
+        <p>A conversational AI built on handcrafted rules and logic. My first real dive into AI — it taught me how intelligence can be structured even without machine learning.</p>
+        <span class="tag green">Python</span>
+        <span class="tag green">AI</span>
+      </div>
+
+      <div class="project-card">
+        <h3>This Portfolio</h3>
+        <p>Built from scratch using plain HTML and CSS — no frameworks, no templates. A clean page to show my work.</p>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+      </div>
+
+      <div class="project-card">
+        <h3>HTML Experiments</h3>
+        <p>A growing collection of unpublished HTML pages — UI explorations, mini-tools, and random ideas I've built just to learn and have fun.</p>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag pink">JS</span>
+      </div>
+
+      <div class="project-card">
+        <h3>Python Files</h3>
+        <p>A bunch of Python scripts scattered around — some useful, some experimental, some just me figuring things out. All of them taught me something.</p>
+        <span class="tag green">Python</span>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="contact">
+    <p class="section-label">Get in Touch</p>
+    <h2>Contact</h2>
+    <p class="contact-text">Feel free to reach out — whether it's a collab, a question, or just a hello.</p>
+    <div class="contact-links">
+      <a href="mailto:aniket.lal28t@gmail.com" class="contact-link">✉ Email</a>
+      <a href="https://github.com/vishwanathvishwanathvishwanath" target="_blank" class="contact-link">GitHub</a>
+      <a href="#" class="contact-link">💬 Discord</a>
+    </div>
+    <p class="discord-tag">Discord: <code>trackereye5887_24456</code></p>
+  </section>
+
+  <footer>
+    © 2026 Aniket · Built with HTML & CSS
+  </footer>
+
+</body>
+</html>
